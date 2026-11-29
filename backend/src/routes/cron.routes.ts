@@ -1,6 +1,7 @@
 import { Router, type NextFunction, type Request, type Response } from "express";
 import { timingSafeEqual } from "node:crypto";
 import { env } from "../config/env";
+import pool from "../database/db.config";
 import { AppError } from "../errors/app.error";
 import { membersService, sheetsService } from "../services/index.service";
 
@@ -18,6 +19,12 @@ router.use((req: Request, _res: Response, next: NextFunction) => {
     throw AppError.unauthorized("Acceso denegado");
   }
   next();
+});
+
+// Actividad diaria para que Supabase no pause el proyecto.
+router.get("/ping", async (_req, res) => {
+  await pool.query("SELECT 1");
+  res.json({ message: "Base de datos activa" });
 });
 
 // S4: la limpieza de impagas sigue pausada: ningún flujo marca paid = true.

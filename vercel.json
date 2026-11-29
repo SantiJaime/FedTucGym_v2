@@ -35,6 +35,12 @@
     { "source": "/(.*)", "destination": { "service": "frontend" } }
   ],
   "schedules": {
+    "ping-db": {
+      "schedule": "0 12 * * *",
+      "timezone": "America/Argentina/Buenos_Aires",
+      "path": "/api/cron/ping",
+      "requestMethod": "GET"
+    },
     "export-sheets": {
       "schedule": "0 3 * * *",
       "timezone": "America/Argentina/Buenos_Aires",
