@@ -36,7 +36,7 @@
   ],
   "schedules": {
     "ping-db": {
-      "schedule": "0 12 * * *",
+      "schedule": "0 */6 * * *",
       "timezone": "America/Argentina/Buenos_Aires",
       "path": "/api/cron/ping",
       "requestMethod": "GET"
