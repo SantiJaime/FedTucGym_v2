@@ -39,9 +39,12 @@ const useMembers = () => {
       const id = user.role === "Administrador" ? params.id_gym : user.userId;
       
       const res = await getMembersByGym(params, id, page);
-      setMembers(res.members);
-      setMembersPagination(res.pagination);
+      setMembers(res.members ?? null);
+      setMembersPagination(res.pagination ?? null);
     } catch (error) {
+      // evita mostrar el resultado de la búsqueda anterior
+      setMembers(null);
+      setMembersPagination(null);
       const err = error as ErrorResponse;
       toast.error(err.error, { id: err.error });
       if (err.redirect) {
